@@ -43,7 +43,19 @@ Why this choice:
 - It centralizes rules for duplicate detection and reconciliation.
 - It allows different providers to coexist under one business contract.
 
-### 3. Introduce explicit reconciliation and anomaly handling
+### 3. Use Pydantic validation at provider boundaries
+Incoming provider payloads will be validated with Pydantic models before they are converted into the canonical finance model. This ensures malformed data is rejected early, common constraints are enforced consistently, and the domain layer remains focused on business rules instead of raw payload cleanup.
+
+Alternatives considered:
+- Validating data only in downstream service code.
+- Accepting unstructured dictionaries throughout the domain.
+
+Why this choice:
+- It improves reliability and reduces invalid state transitions.
+- It makes provider integration contracts explicit and easier to extend.
+- It keeps the backend maintainable as more banks or aggregators are added.
+
+### 4. Introduce explicit reconciliation and anomaly handling
 The system will distinguish between matched transfers, duplicate events, and unresolved anomalies. Reconciliation will not be a hidden side effect of ingestion; it will be a structured domain workflow with clear outputs and error states.
 
 Alternatives considered:

@@ -26,6 +26,17 @@ The system SHALL map provider-specific account and transaction structures into a
 - **WHEN** a provider omits optional details such as merchant name or category labels
 - **THEN** the system SHALL retain the available values and represent the missing fields as empty or unknown without failing ingestion
 
+### Requirement: Validate provider payloads before domain processing
+The system SHALL validate incoming account and transaction payloads using typed models before they are accepted into the finance domain, and SHALL reject malformed values that violate required structure or value constraints.
+
+#### Scenario: Invalid provider payload is received
+- **WHEN** a provider sends an account or transaction with a malformed identifier, amount, or date
+- **THEN** the system SHALL reject the payload with a validation error rather than creating an invalid finance record
+
+#### Scenario: Valid provider payload is received
+- **WHEN** a provider sends a complete and properly formatted account or transaction payload
+- **THEN** the system SHALL accept it and continue normal normalization and reconciliation processing
+
 ### Requirement: Detect duplicates and reconcile financial movements
 The system SHALL identify duplicate or repeated transactions, reconcile transfers across accounts and providers, and surface reconciliation anomalies for review.
 

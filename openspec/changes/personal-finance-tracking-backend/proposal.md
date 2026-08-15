@@ -6,6 +6,7 @@ The market for personal finance tooling is fragmented: users need a single, reli
 
 - Add a personal finance backend capability that ingests banking data from multiple providers through pluggable adapters.
 - Normalize account metadata, transaction events, balances, and categories into a domain model that is independent from provider-specific APIs.
+- Validate provider payloads with typed models so malformed banking data is rejected early and consistently before entering the domain layer.
 - Add reconciliation logic to detect duplicates, missing transfers, and inconsistent balances across sources.
 - Separate the finance domain from persistence and delivery channels so data can be stored or routed through different mechanisms without changing core business rules.
 - Introduce secure credential handling, observability, and error-management patterns suitable for regulated financial data.
