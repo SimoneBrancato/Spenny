@@ -1,0 +1,62 @@
+stages:
+  - quality
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  paths:
+    - .cache/pip
+    - venv/
+
+before_script:
+  - pip install uv
+  - uv sync --group dev
+
+ruff-lint:
+  stage: quality
+  image: python:3.11
+  script:
+    - echo "🔍 Running Ruff linter
+    - uv run ruff check .
+  allow_failure: false
+  only:
+    - merge_requests
+    - main
+    - develop
+
+ruff-format:
+  stage: quality
+  image: python:3.11
+  script:
+    - echo "🎨 Running Ruff formatter check
+    - uv run ruff format --check .
+  allow_failure: false
+  only:
+    - merge_requests
+    - main
+    - develop
+
+mypy:
+  stage: quality
+  image: python:3.11
+  script:
+    - echo "📝 Running mypy type checks
+    - uv run mypy app tests
+  allow_failure: false
+  only:
+    - merge_requests
+    - main
+    - develop
+
+pytest:
+  stage: quality
+  image: python:3.11
+  script:
+    - echo "✅ Running pytest test suite
+    - uv run pytest -q
+  allow_failure: false
+  only:
+    - merge_requests
+    - main
+    - develop
