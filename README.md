@@ -6,7 +6,7 @@ The project is intentionally technology-agnostic: the finance domain does not as
 
 ## Current status
 
-This repository contains the backend foundation and core domain layer for personal finance aggregation, including:
+This repository contains the backend foundation and core domain layer for personal finance aggregation:
 
 - provider adapter contracts for banking integrations
 - canonical finance models for accounts and transactions

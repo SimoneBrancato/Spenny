@@ -1,0 +1,72 @@
+name: Quality Checks
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  ruff-lint:
+    runs-on: ubuntu-latest
+    name: Ruff Linter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v2
+      - uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+          cache: "uv"
+      - name: Install dependencies
+        run: uv sync --group dev
+      - name: Run Ruff linter
+        run: uv run ruff check .
+
+  ruff-format:
+    runs-on: ubuntu-latest
+    name: Ruff Format Check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v2
+      - uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+          cache: "uv"
+      - name: Install dependencies
+        run: uv sync --group dev
+      - name: Run Ruff formatter check
+        run: uv run ruff format --check .
+
+  mypy:
+    runs-on: ubuntu-latest
+    name: Type Checking
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v2
+      - uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+          cache: "uv"
+      - name: Install dependencies
+        run: uv sync --group dev
+      - name: Run mypy type checks
+        run: uv run mypy app tests
+
+  pytest:
+    runs-on: ubuntu-latest
+    name: Test Suite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v2
+      - uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+          cache: "uv"
+      - name: Install dependencies
+        run: uv sync --group dev
+      - name: Run pytest
+        run: uv run pytest -q
